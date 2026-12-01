@@ -1,7 +1,9 @@
 ﻿using AuthApi.Models;
 using AuthApi.Models.DTOs;
+using AuthApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Crypto.Parameters;
 
 namespace AuthApi.Controllers
 {
@@ -10,15 +12,18 @@ namespace AuthApi.Controllers
     public class UsersController : ControllerBase
     {
         private readonly AuthuserContext _context;
+        private readonly PasswordHasher _passwordHasher;
 
-        public UsersController(AuthuserContext context)
+        public UsersController(AuthuserContext context, PasswordHasher passwordHasher)
         {
             _context = context;
+            _passwordHasher = passwordHasher;
         }
 
         [HttpPost("new")]
         public async Task<IActionResult> NewUser([FromBody] NewUserDto newUserDto)
         {
+            (var hash, var salt ) = 
             var user = new User
             {
                 Id = Guid.NewGuid(),

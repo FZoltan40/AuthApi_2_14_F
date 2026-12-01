@@ -1,5 +1,6 @@
 
 using AuthApi.Models;
+using AuthApi.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -15,6 +16,8 @@ namespace AuthApi
             {
                 options.UseMySQL(builder.Configuration.GetConnectionString("Mysql"));
             });
+
+            builder.Services.AddScoped<PasswordHasher>();
 
             // Add services to the container.
 
