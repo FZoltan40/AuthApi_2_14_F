@@ -118,7 +118,7 @@ namespace AuthApi.Controllers
 
                 if (user is null)
                 {
-                    return StatusCode(404,new {message = "Nincs találat"});
+                    return StatusCode(404,new {message = "Hibás email cím vagy jelszó" });
                 }
 
                 var isValid = _passwordHasher.Verify(loginUserDto.Password!,user.Password!, user.Salt!);
@@ -128,7 +128,7 @@ namespace AuthApi.Controllers
                     return StatusCode(200, new { message = "Sikeres belépés" });
                 }
 
-                return StatusCode(401, new { message = "Hibás email cím vagy jelszó" });
+                return StatusCode(404, new { message = "Hibás email cím vagy jelszó" });
             }
             catch (Exception ex)
             {
