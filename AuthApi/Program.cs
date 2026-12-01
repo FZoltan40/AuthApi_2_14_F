@@ -12,12 +12,12 @@ namespace AuthApi
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddDbContext<AuthuserContext>(options =>
+            builder.Services.AddDbContext<AuthuserContext>(options =>//Add DI list
             {
                 options.UseMySQL(builder.Configuration.GetConnectionString("Mysql"));
             });
 
-            builder.Services.AddScoped<PasswordHasher>();
+            builder.Services.AddScoped<PasswordHasher>(); // add DI list
 
             // Add services to the container.
 
