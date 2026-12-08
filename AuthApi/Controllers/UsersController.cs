@@ -49,7 +49,7 @@ namespace AuthApi.Controllers
             return Ok(new { message = "Felvéve" });
         }
 
-        [Authorize(Roles = "admin")]
+        [Authorize(Roles = "teacher")]
         [HttpGet("all")]
         public async Task<IActionResult> AllUser()
         {

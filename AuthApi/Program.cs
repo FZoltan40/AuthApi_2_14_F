@@ -24,9 +24,9 @@ namespace AuthApi
             builder.Services.AddScoped<GenerateToken>(); // add DI list
 
             //Authetikációs séma beállítása
-            var secret = "ide-johet-az-a-specialis-szoveg-amibol-a-token-keszul-majd-legalabb-32-karakter-legyen";
-            var issuer = "Auth-Api";
-            var audience = "Auth-Client";
+            var secret = builder.Configuration.GetSection("Tokens:JWT:secret").Value;
+            var issuer = builder.Configuration.GetSection("Tokens:JWT:issuer").Value;
+            var audience = builder.Configuration.GetSection("Tokens:JWT:audience").Value;
 
             var key = Encoding.ASCII.GetBytes(secret);
 
