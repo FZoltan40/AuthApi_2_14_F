@@ -3,7 +3,6 @@ using AuthApi.Models.DTOs;
 using AuthApi.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Org.BouncyCastle.Crypto.Parameters;
 
 namespace AuthApi.Controllers
 {
@@ -13,17 +12,19 @@ namespace AuthApi.Controllers
     {
         private readonly AuthuserContext _context;
         private readonly PasswordHasher _passwordHasher;
+        private readonly GenerateToken _generateToken;
 
-        public UsersController(AuthuserContext context, PasswordHasher passwordHasher)
+        public UsersController(AuthuserContext context, PasswordHasher passwordHasher, GenerateToken generateToken)
         {
             _context = context;
             _passwordHasher = passwordHasher;
+            _generateToken = generateToken;
         }
 
         [HttpPost("new")]
         public async Task<IActionResult> NewUser([FromBody] NewUserDto newUserDto)
         {
-            (string hash, string salt ) = _passwordHasher.HashPassword(newUserDto.Password!);
+            (string hash, string salt) = _passwordHasher.HashPassword(newUserDto.Password!);
 
             var user = new User
             {
@@ -109,7 +110,7 @@ namespace AuthApi.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody]LoginUserDto loginUserDto)
+        public async Task<IActionResult> Login([FromBody] LoginUserDto loginUserDto)
         {
             try
             {
@@ -118,14 +119,15 @@ namespace AuthApi.Controllers
 
                 if (user is null)
                 {
-                    return StatusCode(404,new {message = "Hibás email cím vagy jelszó" });
+                    return StatusCode(404, new { message = "Hibás email cím vagy jelszó" });
                 }
 
-                var isValid = _passwordHasher.Verify(loginUserDto.Password!,user.Password!, user.Salt!);
+                var isValid = _passwordHasher.Verify(loginUserDto.Password!, user.Password!, user.Salt!);
 
                 if (isValid)
                 {
-                    return StatusCode(200, new { message = "Sikeres belépés" });
+                    var newToken = _generateToken.Token(user.Id, user.Email!, user.Roles);
+                    return StatusCode(200, new { message = "Sikeres belépés", token = newToken });
                 }
 
                 return StatusCode(404, new { message = "Hibás email cím vagy jelszó" });

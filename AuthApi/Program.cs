@@ -18,6 +18,7 @@ namespace AuthApi
             });
 
             builder.Services.AddScoped<PasswordHasher>(); // add DI list
+            builder.Services.AddScoped<GenerateToken>(); // add DI list
 
             // Add services to the container.
 
