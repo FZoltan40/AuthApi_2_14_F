@@ -1,6 +1,7 @@
 ﻿using AuthApi.Models;
 using AuthApi.Models.DTOs;
 using AuthApi.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ namespace AuthApi.Controllers
 {
     [Route("users")]
     [ApiController]
+
     public class UsersController : ControllerBase
     {
         private readonly AuthuserContext _context;
@@ -47,6 +49,7 @@ namespace AuthApi.Controllers
             return Ok(new { message = "Felvéve" });
         }
 
+        [Authorize(Roles = "admin, teacher")]
         [HttpGet("all")]
         public async Task<IActionResult> AllUser()
         {
